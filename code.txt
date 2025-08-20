@@ -1,0 +1,38 @@
+#define LEFT_SENSOR A0
+#define RIGHT_SENSOR A1
+#define LEFT_MOTOR_PIN 3
+#define RIGHT_MOTOR_PIN 5
+
+void setup() {
+  pinMode(LEFT_SENSOR, INPUT);
+  pinMode(RIGHT_SENSOR, INPUT);
+  pinMode(LEFT_MOTOR_PIN, OUTPUT);
+  pinMode(RIGHT_MOTOR_PIN, OUTPUT);
+}
+
+void loop() {
+  int leftSensorValue = analogRead(LEFT_SENSOR);
+  int rightSensorValue = analogRead(RIGHT_SENSOR);
+
+  if (leftSensorValue < 500 && rightSensorValue < 500) {
+    // Both sensors detect black line
+    // Move forward
+    digitalWrite(LEFT_MOTOR_PIN, HIGH);
+    digitalWrite(RIGHT_MOTOR_PIN, HIGH);
+  } else if (leftSensorValue < 500) {
+    // Left sensor detects black line
+    // Turn right
+    digitalWrite(LEFT_MOTOR_PIN, HIGH);
+    digitalWrite(RIGHT_MOTOR_PIN, LOW);
+  } else if (rightSensorValue < 500) {
+    // Right sensor detects black line
+    // Turn left
+    digitalWrite(LEFT_MOTOR_PIN, LOW);
+    digitalWrite(RIGHT_MOTOR_PIN, HIGH);
+  } else {
+    // Both sensors detect white surface
+    // Stop
+    digitalWrite(LEFT_MOTOR_PIN, LOW);
+    digitalWrite(RIGHT_MOTOR_PIN, LOW);
+  }
+}
